@@ -1,8 +1,8 @@
-// Firebase do CRM: Auth (login Google) + Firestore. Configuração pública (vai
+// Firebase do CRM: Auth (e-mail/senha) + Firestore. Configuração pública (vai
 // para o bundle). O acesso aos dados é controlado pelas regras do Firestore
-// (allowlist) — as mesmas do projeto principal.
-import { initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider } from "firebase/auth";
+// (coleção `members` com papel/role).
+import { initializeApp, deleteApp } from "firebase/app";
+import { getAuth, createUserWithEmailAndPassword, signOut } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -18,4 +18,21 @@ const firebaseConfig = {
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-export const googleProvider = new GoogleAuthProvider();
+
+// Cria a conta (Auth) de um novo funcionário SEM derrubar a sessão do admin,
+// usando uma instância secundária do app. Retorna o uid do novo usuário.
+export async function criarContaFuncionario(email, senha, nomeApp) {
+  const secondary = initializeApp(firebaseConfig, nomeApp || `sec-${email}`);
+  const secAuth = getAuth(secondary);
+  try {
+    const cred = await createUserWithEmailAndPassword(secAuth, email, senha);
+    await signOut(secAuth);
+    return cred.user.uid;
+  } finally {
+    try {
+      await deleteApp(secondary);
+    } catch {
+      /* ignore */
+    }
+  }
+}
