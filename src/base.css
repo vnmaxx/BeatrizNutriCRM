@@ -1,0 +1,62 @@
+/* Base do CRM standalone — variáveis de cor e botões (subset do site). */
+:root {
+  --verde: #3a8a5f;
+  --verde-escuro: #2c6b49;
+  --verde-claro: #eaf5ee;
+  --texto: #26352c;
+  --cinza: #5e6b62;
+  --bg: #fcfdfb;
+  --borda: #e3ebe5;
+  --sombra: 0 8px 30px rgba(40, 80, 55, 0.08);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--verde);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 13px 22px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(58, 138, 95, 0.3);
+  transition: 0.2s;
+}
+.btn:hover {
+  background: var(--verde-escuro);
+  transform: translateY(-2px);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--verde);
+  border: 2px solid var(--verde);
+  box-shadow: none;
+}
+.btn-outline:hover {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+}
